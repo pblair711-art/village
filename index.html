@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Village — Coordinate Your Village</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1F2937;
+            background: #ffffff;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(145deg, #1E1B4B 0%, #3730A3 55%, #5B21B6 100%);
+            padding: 72px 24px 88px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px; right: -120px;
+            width: 480px; height: 480px;
+            background: radial-gradient(circle, rgba(249,115,22,0.18) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px; left: -100px;
+            width: 420px; height: 420px;
+            background: radial-gradient(circle, rgba(16,185,129,0.14) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .logo-wrap {
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px 36px 20px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.1);
+        }
+        .logo-wrap img {
+            width: 200px;
+            height: auto;
+            display: block;
+        }
+        .hero h1 {
+            font-size: 54px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -1px;
+        }
+        .hero h1 span {
+            background: linear-gradient(90deg, #FB923C 0%, #F472B6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-sub {
+            font-size: 20px;
+            color: rgba(255,255,255,0.78);
+            max-width: 580px;
+            margin: 0 auto 40px;
+            line-height: 1.65;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #F97316, #EF4444);
+            color: #fff;
+            padding: 17px 44px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.2px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 32px rgba(249,115,22,0.38);
+        }
+        .coming-soon {
+            margin-top: 18px;
+            color: rgba(255,255,255,0.42);
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── RAINBOW BAR ── */
+        .rainbow {
+            height: 5px;
+            background: linear-gradient(90deg, #F97316, #EF4444, #8B5CF6, #3B82F6, #10B981);
+        }
+
+        /* ── PROBLEM STRIP ── */
+        .problem {
+            background: #F9FAFB;
+            padding: 60px 24px;
+            text-align: center;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #9CA3AF;
+            margin-bottom: 16px;
+        }
+        .problem h2 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #111827;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+        .problem h2 em {
+            font-style: normal;
+            color: #5B21B6;
+        }
+
+        /* ── PAIN CARDS ── */
+        .pain-section {
+            background: #fff;
+            padding: 64px 24px;
+        }
+        .pain-grid {
+            max-width: 880px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .pain-card {
+            background: #FFF7ED;
+            border: 1px solid #FED7AA;
+            border-radius: 18px;
+            padding: 28px 22px;
+        }
+        .pain-card .icon { font-size: 30px; margin-bottom: 14px; }
+        .pain-card h3 { font-size: 16px; font-weight: 700; color: #92400E; margin-bottom: 8px; }
+        .pain-card p { font-size: 14px; color: #78350F; line-height: 1.65; }
+
+        /* ── HOW IT WORKS ── */
+        .how {
+            background: linear-gradient(180deg, #EEF2FF 0%, #F5F3FF 100%);
+            padding: 84px 24px;
+            text-align: center;
+        }
+        .section-eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #7C3AED;
+            margin-bottom: 14px;
+        }
+        .section-title {
+            font-size: 40px;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: -0.5px;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+        .section-sub {
+            font-size: 18px;
+            color: #6B7280;
+            max-width: 480px;
+            margin: 0 auto 56px;
+            line-height: 1.65;
+        }
+        .steps {
+            max-width: 880px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .step {
+            background: #fff;
+            border-radius: 22px;
+            padding: 36px 26px;
+            box-shadow: 0 4px 24px rgba(91,33,182,0.09);
+        }
+        .step-num {
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 19px; font-weight: 800; color: #fff;
+            margin: 0 auto 18px;
+        }
+        .n1 { background: linear-gradient(135deg,#F97316,#EF4444); }
+        .n2 { background: linear-gradient(135deg,#8B5CF6,#6D28D9); }
+        .n3 { background: linear-gradient(135deg,#10B981,#059669); }
+        .step .step-icon { font-size: 38px; margin-bottom: 16px; }
+        .step h3 { font-size: 20px; font-weight: 700; color: #111827; margin-bottom: 10px; }
+        .step p { font-size: 14px; color: #6B7280; line-height: 1.65; }
+
+        /* ── FEATURES ── */
+        .features {
+            background: #fff;
+            padding: 84px 24px;
+        }
+        .features-header { text-align: center; margin-bottom: 52px; }
+        .feature-grid {
+            max-width: 880px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+        .feature-card {
+            display: flex; gap: 18px; align-items: flex-start;
+            background: #F9FAFB;
+            border: 1px solid #E5E7EB;
+            border-radius: 20px;
+            padding: 26px 24px;
+        }
+        .ficon {
+            width: 50px; height: 50px; border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 23px; flex-shrink: 0;
+        }
+        .fo { background: #FFF7ED; }
+        .fp { background: #F5F3FF; }
+        .fg { background: #ECFDF5; }
+        .fb { background: #EFF6FF; }
+        .feature-card h3 { font-size: 17px; font-weight: 700; color: #111827; margin-bottom: 7px; }
+        .feature-card p { font-size: 14px; color: #6B7280; line-height: 1.65; }
+
+        /* ── SMS PREVIEW ── */
+        .sms-section {
+            background: linear-gradient(145deg, #1E1B4B 0%, #312E81 100%);
+            padding: 84px 24px;
+        }
+        .sms-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 72px;
+            align-items: center;
+        }
+        .sms-copy .section-eyebrow { color: #A78BFA; }
+        .sms-copy .section-title { color: #fff; font-size: 36px; }
+        .sms-copy p {
+            color: rgba(255,255,255,0.68);
+            font-size: 16px;
+            line-height: 1.75;
+            margin-top: 18px;
+        }
+        /* Phone */
+        .phone {
+            background: #0F172A;
+            border-radius: 40px;
+            padding: 14px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+            border: 2px solid #1E293B;
+            width: 260px;
+            flex-shrink: 0;
+        }
+        .screen {
+            background: #F3F4F6;
+            border-radius: 28px;
+            overflow: hidden;
+        }
+        .screen-header {
+            background: #fff;
+            padding: 14px 16px 10px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .screen-header .from { font-size: 12px; font-weight: 700; color: #111827; }
+        .screen-header .subtitle { font-size: 11px; color: #9CA3AF; }
+        .bubble {
+            background: #E5E7EB;
+            margin: 12px 10px;
+            border-radius: 16px 16px 16px 4px;
+            padding: 12px 13px;
+        }
+        .bubble-date {
+            font-size: 10px;
+            font-weight: 700;
+            color: #5B21B6;
+            margin-bottom: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .sms-row {
+            font-size: 11.5px;
+            color: #1F2937;
+            line-height: 1.7;
+            padding: 3px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.07);
+        }
+        .sms-row:last-child { border-bottom: none; }
+        .sms-row strong { color: #5B21B6; }
+
+        /* ── WHO IT'S FOR ── */
+        .who {
+            background: #F9FAFB;
+            padding: 84px 24px;
+            text-align: center;
+        }
+        .who-grid {
+            max-width: 880px;
+            margin: 52px auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+        .who-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px 18px;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+        }
+        .avatar {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px;
+        }
+        .av1 { background: linear-gradient(135deg,#EDE9FE,#C4B5FD); }
+        .av2 { background: linear-gradient(135deg,#FEF3C7,#FCD34D); }
+        .av3 { background: linear-gradient(135deg,#DCFCE7,#86EFAC); }
+        .av4 { background: linear-gradient(135deg,#DBEAFE,#93C5FD); }
+        .who-card h3 { font-size: 15px; font-weight: 700; color: #111827; margin-bottom: 8px; }
+        .who-card p { font-size: 13px; color: #6B7280; line-height: 1.6; }
+
+        /* ── CTA ── */
+        .cta {
+            background: linear-gradient(145deg, #4C1D95 0%, #1E1B4B 100%);
+            padding: 100px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -80px; left: 50%; transform: translateX(-50%);
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 65%);
+            border-radius: 50%;
+        }
+        .cta h2 {
+            font-size: 60px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1.5px;
+            margin-bottom: 16px;
+            position: relative; z-index: 1;
+        }
+        .cta p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 44px;
+            position: relative; z-index: 1;
+        }
+        .cta .btn { position: relative; z-index: 1; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #111827;
+            padding: 28px 24px;
+            text-align: center;
+            color: #4B5563;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+    <div class="logo-wrap">
+        <!-- Replace village-logo.png with the path to your logo file -->
+        <img src="village-logo.png" alt="Village" />
+    </div>
+    <h1>Family coordination,<br><span>finally figured out.</span></h1>
+    <p class="hero-sub">
+        One app that captures your family's schedule from anywhere — and automatically sends everyone exactly what they need to know, exactly when they need it.
+    </p>
+    <a href="#" class="btn">Join the Waitlist</a>
+    <p class="coming-soon">Coming Soon &nbsp;·&nbsp; Be the First to Know</p>
+</section>
+
+<div class="rainbow"></div>
+
+<!-- ── PROBLEM ── -->
+<section class="problem">
+    <p class="eyebrow">Sound familiar?</p>
+    <h2>You're juggling your family's schedule across <em>15 different apps</em> — and still spending hours every week texting everyone about who needs to be where.</h2>
+</section>
+
+<!-- ── PAIN POINTS ── -->
+<section class="pain-section">
+    <div class="pain-grid">
+        <div class="pain-card">
+            <div class="icon">📱</div>
+            <h3>Too many apps</h3>
+            <p>School portals, sports apps, group chats, email — your family's schedule is scattered across everything.</p>
+        </div>
+        <div class="pain-card">
+            <div class="icon">📅</div>
+            <h3>No single source of truth</h3>
+            <p>Everyone has a different version of the calendar. Someone always misses something important.</p>
+        </div>
+        <div class="pain-card">
+            <div class="icon">💬</div>
+            <h3>Endless coordination texts</h3>
+            <p>You spend more time communicating about the schedule than actually managing it.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how">
+    <p class="section-eyebrow">How Village Works</p>
+    <h2 class="section-title">Three steps to a calmer week</h2>
+    <p class="section-sub">No complicated setup. No getting everyone to download yet another app. Just a system that works.</p>
+    <div class="steps">
+        <div class="step">
+            <div class="step-num n1">1</div>
+            <div class="step-icon">📸</div>
+            <h3>Capture anything</h3>
+            <p>Screenshot a sports schedule, snap a school flyer, or just type or say what you need to add. Village's AI reads it and fills in the details.</p>
+        </div>
+        <div class="step">
+            <div class="step-num n2">2</div>
+            <div class="step-icon">✅</div>
+            <h3>Confirm & assign</h3>
+            <p>Review what the AI found, edit anything it got wrong, and designate who's responsible. One tap and it's on the calendar.</p>
+        </div>
+        <div class="step">
+            <div class="step-num n3">3</div>
+            <div class="step-icon">📲</div>
+            <h3>Everyone's in the loop</h3>
+            <p>Village texts each person exactly what they need to know — at the time you choose, every single day. No app-checking required.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features">
+    <div class="features-header">
+        <p class="section-eyebrow">Built for Real Families</p>
+        <h2 class="section-title">Everything you need.<br>Nothing you don't.</h2>
+    </div>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="ficon fo">📷</div>
+            <div>
+                <h3>Screenshot anything</h3>
+                <p>Email, flyer, sports app, group chat — if you can see it, Village can read it. No API integrations, no complicated setup.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="ficon fp">🎯</div>
+            <div>
+                <h3>Assign responsibility</h3>
+                <p>Every event has one designated adult responsible for making it happen. No more "I thought you were handling it."</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="ficon fg">💬</div>
+            <div>
+                <h3>Personalized daily texts</h3>
+                <p>Your nanny gets her tasks. Your husband gets his. You get everything. Each text sent at the time that works for that person.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="ficon fb">🔄</div>
+            <div>
+                <h3>Instant plan changes</h3>
+                <p>Change of plans? Village automatically sends an updated text — one clean message with the full picture for the day.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── SMS PREVIEW ── -->
+<section class="sms-section">
+    <div class="sms-inner">
+        <div class="sms-copy">
+            <p class="section-eyebrow">The Daily Text</p>
+            <h2 class="section-title">They don't have to do a thing.</h2>
+            <p>Village texts each person their responsibilities for the day — automatically, at the time you choose. No app to open. No calendar to check. Just a clear, simple message that tells them exactly what they need to do.</p>
+            <p>Change of plans? Village sends an updated text with the full picture incorporated. No confusion, no missed messages.</p>
+        </div>
+        <div>
+            <div class="phone">
+                <div class="screen">
+                    <div class="screen-header">
+                        <div class="from">Village</div>
+                        <div class="subtitle">Today's update for you</div>
+                    </div>
+                    <div class="bubble">
+                        <div class="bubble-date">📅 Village — Tuesday, Apr 21</div>
+                        <div class="sms-row"><strong>Emma</strong> — Soccer, 4:00pm, Poinsettia Park Field 2 (you're on pickup)</div>
+                        <div class="sms-row"><strong>Mia</strong> — Piano, 5:00pm, 123 Music Lane (you're on pickup)</div>
+                        <div class="sms-row"><strong>Jack</strong> — Orthodontist, 3:30pm, Dr. Lee's office (Jack is responsible)</div>
+                        <div class="sms-row"><strong>You</strong> — Dentist, 2:00pm, Dr. Park's office</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── WHO IT'S FOR ── -->
+<section class="who">
+    <p class="section-eyebrow">Your Village</p>
+    <h2 class="section-title">One app. Everyone covered.</h2>
+    <div class="who-grid">
+        <div class="who-card">
+            <div class="avatar av1">👩</div>
+            <h3>The Organizer</h3>
+            <p>You manage the calendar. Everyone else gets exactly what they need — automatically.</p>
+        </div>
+        <div class="who-card">
+            <div class="avatar av2">👨</div>
+            <h3>Your Partner</h3>
+            <p>Gets a morning text with his responsibilities. No more "you never told me."</p>
+        </div>
+        <div class="who-card">
+            <div class="avatar av3">🧑‍🍳</div>
+            <h3>Your Nanny</h3>
+            <p>Sees the kids' full schedule in the app. Gets texts only about her specific tasks.</p>
+        </div>
+        <div class="who-card">
+            <div class="avatar av4">🧑</div>
+            <h3>Your Teenager</h3>
+            <p>Gets their own daily reminder. Old enough to be accountable for themselves.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta">
+    <h2>It takes a village.</h2>
+    <p>Village helps you run yours — without losing your mind.</p>
+    <a href="#" class="btn">Join the Waitlist</a>
+</section>
+
+<footer>
+    © 2026 Village &nbsp;·&nbsp; hello@getvillage.app
+</footer>
+
+</body>
+</html>
